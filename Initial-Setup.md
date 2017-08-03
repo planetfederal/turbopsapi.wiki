@@ -8,7 +8,13 @@
 
 # Setting up Lombok
 
-<To be completed>
+[Project Lombok](https://projectlombok.org/) aims to reduce the generation of all boilerplate code in Java classes by introducing annotations. These annotations are processed at compile time and on an ongoing basis within an IDE. However, STS needs to be configured appropriately to ensure the correct invocation of the Lombok runtime that handles the annotation processing.
+
+Download the Lombok JAR file from [this location](https://projectlombok.org/download). Once downloaded, double-click the `lombok.jar` file and follow the steps described [here](https://projectlombok.org/setup/eclipse). However, if the validation via the About Eclipse dialog fails, follow these steps to include Lombok:
+* Shut down STS if it is running.
+* Copy the `lombok.jar` file to the location where Eclipse is installed: On a Mac, right click on the STS icon, go to Options -> Show in Finder. In the Finder window, the STS.app will be highlighted (the .app part will not show up).Right click on the highlighted app and click on Show Package Contents. This takes the Finder window to the Contents folder of the app. Click on Contents, then on MacOS. Copy the downloaded `lombok.jar` to MacOS, right next to the STS executable.
+* Change the `STS.ini` file: Go back to the Contents folder and from there go to Eclipse. The `STS.ini` file exists in the Eclipse folder. In that file add `-javaagent:lombok.jar` as the last line of that file. Save `STS.ini`.
+* Restart STS and verify if the Lombok version is listed after copyright text in the About Eclipse dialog.
 
 # Setting up a project
 
