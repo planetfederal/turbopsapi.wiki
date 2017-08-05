@@ -1,6 +1,6 @@
 # Introduction
 
-`turbopsapi` is essentially a [Spring Boot](https://projects.spring.io/spring-boot/) application. Familiarity with Spring Boot is helpful to get started but not a necessity. One can pick up the various aspects of the various technologies used in this project by following this guide.
+`turbopsapi` is essentially a [Spring Boot](https://projects.spring.io/spring-boot/) application. Familiarity with Spring Boot is helpful to get started but not a necessity. One can pick up the various aspects of the various technologies used in this project by following this guide. In the following, it will be assumed that STS is being used as the IDE. However, STS is NOT a requirement and can be managed by any IDE.
 
 # Setting up STS and other prerequisites
 
@@ -16,6 +16,8 @@ Download the Lombok JAR file from [this location](https://projectlombok.org/down
 * Change the `STS.ini` file: Go back to the Contents folder and from there go to Eclipse. The `STS.ini` file exists in the Eclipse folder. In that file add `-javaagent:lombok.jar` as the last line of that file. Save `STS.ini`.
 * Restart STS and verify if the Lombok version is listed after copyright text in the About Eclipse dialog.
 
+There is one more step to ensure the smooth functioning of Lombok that will be described in the next section.
+
 # Setting up a project
 
 When you clone a branch of the [Git repo](https://github.com/boundlessgeo/turbopsapi), it should be in a state that can be directly be directly imported into [Spring Tool Suite (STS)](https://spring.io/tools). As mentioned before, you can use any IDE of your choice but this wiki will assume the use of STS.
@@ -26,6 +28,18 @@ The process explained below will assume a checkout of the [`api-security`](https
 
 Using a client like [SourceTree](https://www.sourcetreeapp.com/) or from the command line clone the `api-security` branch. As mentioned previously, the project is managed by [Gradle](https://gradle.org/). Hence, after the cloning process, setting up the project and its dependencies is all managed by the Gradle plugin within STS. To start the process, in STS, click on File -> Import and then select Gradle -> Gradle Project. Click on the Next button. In the next window of the wizard, select the location where the `api-security` branch was cloned for the Project root directory. Click on the Finish button. (There is no need to go through the rest of the windows of the wizard.) If all goes well, then the project will be imported and built based on the information contained in the Gradle file, `build.gradle` and the particular Gradle setup that is available. If Gradle has to download all the dependencies the whole process will take a while but it is only one time.
 
+After the initial Gradle build is completed, the Lombok jar file needs to be added to the project build classpath to enable the compile time generation of the boilerplate code. In STS, the process is as follows:
+* Click on the project name in the Package Explorer. Then right click to activate the project menu
+* From the menu select Properties and then Java Build Path
+* In the Java Build Path dialog, click on Add Library
+* In the Add Library dialog, select User Library and then click on the Next button
+* In the User Library step click on the User Libraries button which opens up yet another dialog
+* In that dialog click on the New button and name your library `Lombok` and click ok; this creates a new User Library
+* A jar file now needs to be added to that user library. Click the Add External JARs button which opens up the file dialog. Find the `lombok.jar` file and click Ok/Select/Open (depending on platform)
+* Finally click on all acceptance buttons to finalize the inclusion of the Lombok jar to the project
+
+After adding the jar file, click on the STS window menu -> Project -> Clean. The option Build Automatically should be preselected so that the moment Clean is clicked, the IDE build process kicks in. Finally, run the Gradle run configuration one more time.
+
 # Running the application
 
-<To be completed>
+--To be completed--
