@@ -2,9 +2,11 @@
 
 `turbopsapi` is essentially a [Spring Boot](https://projects.spring.io/spring-boot/) application. Familiarity with Spring Boot is helpful to get started but not a necessity. One can pick up the various aspects of the various technologies used in this project by following this guide. In the following, it will be assumed that STS is being used as the IDE. However, STS is NOT a requirement and can be managed by any IDE.
 
-# Setting up STS and other prerequisites
+# Prerequisites
 
-[Spring Tool Suite (STS)](https://spring.io/tools) is an Eclipse variant developed by Pivotal that has been enhanced to work with Spring projects. Please ensure that Java 1.8 is installed (both SDK and runtime) on your machine. Almost everything will be pretty much automatic once Java 1.8 and STS are installed. Typically Gradle should be bundled with STS. In case it is not, you can open up STS and go to Help -> Install New Software, add [this](http://download.eclipse.org/buildship/updates/e45/releases/1.0) software site by clicking on the Add button next to the text box associated with "Work with:" and then select the "Buildship: Eclipse Plug-ins for Gradle" module and click on the Finish button.
+Please ensure that Java 1.8 is installed (both SDK and runtime) on your machine.
+
+[Spring Tool Suite (STS)](https://spring.io/tools) is an Eclipse variant developed by Pivotal that has been enhanced to work with Spring projects. Almost everything will be pretty much automatic once Java 1.8 and STS are installed. Typically Gradle should be bundled with STS. In case it is not, you can open up STS and go to Help -> Install New Software, add [this](http://download.eclipse.org/buildship/updates/e45/releases/1.0) software site by clicking on the Add button next to the text box associated with "Work with:" and then select the "Buildship: Eclipse Plug-ins for Gradle" module and click on the Finish button.
 
 # Setting up Lombok
 
@@ -20,7 +22,7 @@ There is one more step to ensure the smooth functioning of Lombok that will be d
 
 # Setting up a project
 
-When you clone a branch of the [Git repo](https://github.com/boundlessgeo/turbopsapi), it should be in a state that can be directly be directly imported into [Spring Tool Suite (STS)](https://spring.io/tools). As mentioned before, you can use any IDE of your choice but this wiki will assume the use of STS.
+When you clone a branch of the [TurboPS API Git repo](https://github.com/boundlessgeo/turbopsapi), it should be in a state that can be directly be directly imported into [Spring Tool Suite (STS)](https://spring.io/tools). As mentioned before, you can use any IDE of your choice but this wiki will assume the use of STS.
 
 The process explained below will assume a checkout of the [`api-security`](https://github.com/boundlessgeo/turbopsapi/tree/api-security) branch. The same process should be applicable to any branch. 
 
@@ -40,7 +42,7 @@ After the initial Gradle build is completed, the Lombok jar file needs to be add
 
 After adding the jar file, click on the STS window menu -> Project -> Clean. The option Build Automatically should be preselected so that the moment Clean is clicked, the IDE build process kicks in. Finally, run the Gradle run configuration one more time.
 
-# Setup the database
+# PostgreSQL
 
 The TurboPS API will be using a PostgreSQL database. Please download the appropriate version of the database from [here](https://www.postgresql.org/download/). It might also be helpful to also download [pgAdmin](https://www.pgadmin.org/download/) to perform typical database management tasks using a graphical interface. However, pgAdmin is not a necessity.
 
@@ -51,7 +53,7 @@ For a local dev environment, no other setup is necessary for the database. Schem
 To run the application, a Run Configuration needs to be set up in STS. Follow the steps to set up one:
 * From the STS menu, navigate to Run -> Run Configurations
 * In the Run Configurations dialog, under Spring Boot App press the New button (as the instructions say when you click on Spring Boot App), a new configuration opens up
-* Change the name from `New_configuration` to `turbopsapi`, choose `turbopsapi` in the Project dropdown, Main type = `com.boundlessgeo.ps.turbopsapi.TurbopsapiApplication`. These changes are to be made in the Spring Boot of the new configuration. Leave everything else to the default values.
+* Change the name from `New_configuration` to `turbopsapi-api-security`, choose `turbopsapi-api-security` in the Project dropdown, Main type = `com.boundlessgeo.ps.turbopsapi.TurbopsapiApplication`. These changes are to be made in the Spring Boot of the new configuration. Leave everything else to the default values.
 * Click Apply
 * Click Run
 
