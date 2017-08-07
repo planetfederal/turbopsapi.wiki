@@ -40,6 +40,21 @@ After the initial Gradle build is completed, the Lombok jar file needs to be add
 
 After adding the jar file, click on the STS window menu -> Project -> Clean. The option Build Automatically should be preselected so that the moment Clean is clicked, the IDE build process kicks in. Finally, run the Gradle run configuration one more time.
 
+# Setup the database
+
+The TurboPS API will be using a PostgreSQL database. Please download the appropriate version of the database from [here](https://www.postgresql.org/download/). It might also be helpful to also download [pgAdmin](https://www.pgadmin.org/download/) to perform typical database management tasks using a graphical interface. However, pgAdmin is not a necessity.
+
+For a local dev environment, no other setup is necessary for the database. Schema and table creation will be managed by the JPA manager as part of the application startup routine. The production environment setup will be completely different and will be discussed separately.
+
 # Running the application
 
---To be completed--
+To run the application, a Run Configuration needs to be set up in STS. Follow the steps to set up one:
+* From the STS menu, navigate to Run -> Run Configurations
+* In the Run Configurations dialog, under Spring Boot App press the New button (as the instructions say when you click on Spring Boot App), a new configuration opens up
+* Change the name from `New_configuration` to `turbopsapi`, choose `turbopsapi` in the Project dropdown, Main type = `com.boundlessgeo.ps.turbopsapi.TurbopsapiApplication`. These changes are to be made in the Spring Boot of the new configuration. Leave everything else to the default values.
+* Click Apply
+* Click Run
+
+Start the PostgreSQL database.
+
+If everything has been configured properly, then the Gradle run tasks are invoked and the typical Spring Boot startup screen shows up.
