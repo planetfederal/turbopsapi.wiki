@@ -12,4 +12,4 @@ Merges of feature branches to `master` will only happen via pull requests.
 
 ## Code
 
-Package names should always start with `com.boundlessgeo.ps.turbopsapi` followed by the component where a class belongs like `model`, `repositories`, 'controllers`, `templates` etc. CamelCase should be used for descriptive class, method and variable names.
+Package names should always start with `com.boundlessgeo.ps.turbopsapi` followed by the component where a class belongs like `model`, `repositories`, `controllers`, `templates` etc. CamelCase should be used for descriptive class, method and variable names.
