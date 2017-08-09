@@ -34,10 +34,8 @@ After the initial Gradle build is completed, the Lombok jar file needs to be add
 * Click on the project name in the Package Explorer. Then right click to activate the project menu
 * From the menu select Properties and then Java Build Path
 * In the Java Build Path dialog, click on Add Library
-* In the Add Library dialog, select User Library and then click on the Next button
-* In the User Library step click on the User Libraries button which opens up yet another dialog
-* In that dialog click on the New button and name your library `Lombok` and click ok; this creates a new User Library
-* A jar file now needs to be added to that user library. Click the Add External JARs button which opens up the file dialog. Find the `lombok.jar` file and click Ok/Select/Open (depending on platform)
+* In the Add Library dialog, select Add External JAR and then click on the Next button
+* In the file dialog that opens up find the `lombok.jar` file and click Ok/Select/Open (depending on platform)
 * Finally click on all acceptance buttons to finalize the inclusion of the Lombok jar to the project
 
 After adding the jar file, click on the STS window menu -> Project -> Clean. The option Build Automatically should be preselected so that the moment Clean is clicked, the IDE build process kicks in. Finally, run the Gradle run configuration one more time.
